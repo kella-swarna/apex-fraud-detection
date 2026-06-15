@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F4F5F7;
+  --foreground: #1A202C;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-[#E2E6EA] rounded-lg shadow-sm p-5;
+  }
+
+  .btn {
+    @apply rounded-md px-4 py-2 font-medium transition-colors;
+  }
+
+  .btn-primary {
+    @apply bg-[#1C2B3A] text-white hover:bg-[#243447];
+  }
+
+  .btn-approve {
+    @apply bg-[#15803D] text-white hover:bg-[#166534];
+  }
+
+  .btn-block {
+    @apply bg-[#B91C1C] text-white hover:bg-[#991B1B];
+  }
+
+  .btn-review {
+    @apply border border-[#B45309] text-[#B45309] bg-transparent hover:bg-[#FFFBEB];
+  }
+
+  .risk-badge {
+    @apply text-xs font-medium px-2 py-0.5 rounded-full text-white;
+  }
+
+  .risk-high { @apply bg-[#B91C1C]; }
+  .risk-medium { @apply bg-[#B45309]; }
+  .risk-low { @apply bg-[#15803D]; }
+}
+
+/* Custom scrollbar for alert feed */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 2px;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-down {
+  animation: slideDown 300ms ease-out forwards;
+}
+
+@keyframes pulse-red {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+.pulse-red {
+  animation: pulse-red 2s infinite;
+}

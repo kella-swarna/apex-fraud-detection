@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Transaction {
+  id              String       @id
+  customerId      String
+  customerName    String
+  amount          Float
+  receiverAccount String
+  receiverBank    String
+  channel         String
+  timestamp       DateTime
+  behavioralScore Float
+  networkScore    Float
+  compositeRisk   Float
+  status          String       // "safe" | "review" | "blocked" | "approved"
+  typology        String
+  flagReasons     String       // JSON string
+  sessionId       String
+  alerts          Alert[]
+  caseActions     CaseAction[]
+}
+
+model Alert {
+  id            String      @id
+  transactionId String
+  customerId    String
+  amount        Float
+  riskScore     Float
+  riskLevel     String      // "high" | "medium" | "low"
+  timestamp     DateTime
+  tag           String
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+}
+
+model CaseAction {
+  id            String      @id @default(uuid())
+  transactionId String
+  action        String      // "approved" | "blocked" | "review"
+  analystId     String
+  timestamp     DateTime
+  note          String
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+}
+
+model AccountNode {
+  id                 String @id
+  label              String
+  riskLevel          String // "flagged" | "suspicious" | "clean" | "unknown"
+  transactionCount   Int
+  totalVolume        Float
+  daysActive         Int
+  linkedFlaggedCount Int
+}
+
+model GraphEdge {
+  id        String   @id
+  source    String
+  target    String
+  amount    Float
+  timestamp DateTime
+  animated  Boolean
+}
